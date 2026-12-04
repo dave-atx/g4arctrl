@@ -182,7 +182,7 @@ return view.extend({
 			[ _('ARFCN'), arfcn != null ? (freq ? _('%s (%.2f MHz)').format(arfcn, freq) : arfcn) : null, HINTS.arfcn ],
 			[ _('CQI'), s[prefix + 'cqi'] != null ? '%s / 15'.format(s[prefix + 'cqi']) : null, HINTS.cqi ],
 			[ _('RSSI'), s[prefix + 'rssi'] != null ? '%s %s'.format(s[prefix + 'rssi'], _('dBm')) : null, HINTS.rssi ],
-			[ _('Antenna'), s[prefix + 'antenna'], HINTS.antenna ]
+			[ _('Antenna'), tmhi.antennaWords(s[prefix + 'antenna']), HINTS.antenna ]
 		].filter(x => x[1] != null);
 
 		return E('div', { 'class': 'cbi-section' }, [
@@ -467,6 +467,11 @@ return view.extend({
 				what = E('span', {}, [
 					E('b', {}, [ _('Gateway software update') ]),
 					E('span', { 'class': 'tmhi-muted' }, [ ' · ', _('%s to %s', 'software versions').format(e.from, e.to) ])
+				]);
+			else if (e.type == 'antenna')
+				what = E('span', {}, [
+					E('b', {}, [ _('Gateway antenna') ]),
+					E('span', { 'class': 'tmhi-muted' }, [ ' · ', _('%s → %s', 'antennas').format(tmhi.antennaWords(e.from), tmhi.antennaWords(e.to)) ])
 				]);
 			else if (e.type == 'tower')
 				what = E('span', {}, [ band(e.to, e.to_good), E('span', { 'class': 'tmhi-muted' }, [ ' · ', moved(e) ]) ]);

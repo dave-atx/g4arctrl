@@ -252,6 +252,7 @@ test_named_tower_distance() {
 	tmhi status
 	has "1.6 km ↗ NE (45°)"
 }
+
 # Right after a restart, before it has a fix, the gateway reports its
 # position as 0, 0, and the tower showed as 7951 mi away.
 test_gps_zero_is_no_position() {
@@ -263,4 +264,13 @@ test_gps_zero_is_no_position() {
 	tmhi status
 	has "Water tower"
 	hasnt " mi "
+}
+
+test_status_antenna_in_words() {
+	clock 10
+	tmhi status --json
+	eq "$(json .nr_antenna)" Internal_omni "antenna in the JSON"
+	tmhi status
+	has "internal omni antenna"
+	hasnt "Internal_omni"
 }

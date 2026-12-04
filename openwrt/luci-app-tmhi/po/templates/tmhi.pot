@@ -1,7 +1,7 @@
 msgid ""
 msgstr "Content-Type: text/plain; charset=UTF-8"
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:777
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:793
 msgctxt ""
 "distance to a tower: number, unit, compass direction, bearing in degrees"
 msgid "%.1f %s %s (%d°)"
@@ -73,7 +73,12 @@ msgctxt "software versions"
 msgid "%s to %s"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:1284
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:474
+msgctxt "antennas"
+msgid "%s → %s"
+msgstr ""
+
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:1300
 msgid "%s, %02d:00: %d%% good, mostly %s"
 msgstr ""
 
@@ -81,7 +86,7 @@ msgstr ""
 msgid "%s."
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:1206
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:1222
 msgid "%s: avg %s, min %s, max %s %s"
 msgstr ""
 
@@ -97,7 +102,7 @@ msgstr ""
 msgid "30 days"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:543
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:548
 msgid "50–90%"
 msgstr ""
 
@@ -127,11 +132,11 @@ msgstr ""
 msgid "7 days"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:542
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:547
 msgid "90–99%"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:541
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:546
 msgid "99% or more"
 msgstr ""
 
@@ -201,7 +206,7 @@ msgstr ""
 msgid "Band"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:526
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:531
 msgid "Band over time"
 msgstr ""
 
@@ -217,11 +222,11 @@ msgstr ""
 msgid "Between"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:553
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:558
 msgid "By day"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:553
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:558
 msgid "By hour"
 msgstr ""
 
@@ -229,7 +234,7 @@ msgstr ""
 msgid "CQI"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:899
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:915
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:134
 msgid "Cancel"
 msgstr ""
@@ -238,14 +243,14 @@ msgstr ""
 msgid "Cell ID"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:847
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:863
 msgid "CellMapper link, or 47.6101, -122.2015"
 msgstr ""
 
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/dashboard/include/25_tmhi.js:24
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/dashboard/include/25_tmhi.js:27
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/status/include/35_tmhi.js:11
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:592
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:597
 #: openwrt/luci-app-tmhi/root/usr/share/luci/menu.d/luci-app-tmhi.json:3
 msgid "Cellular"
 msgstr ""
@@ -259,12 +264,12 @@ msgstr ""
 msgid "Cellular signal"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:481
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:485
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:486
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:490
 msgid "Change"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:556
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:561
 msgid "Changes"
 msgstr ""
 
@@ -280,7 +285,7 @@ msgstr ""
 msgid "Connection"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:503
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:508
 msgid "Could not load history: %s"
 msgstr ""
 
@@ -310,7 +315,7 @@ msgstr ""
 msgid "Details and history"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:789
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:805
 msgid "Direction from the gateway to the tower, with north up"
 msgstr ""
 
@@ -318,21 +323,33 @@ msgstr ""
 msgid "Distance units"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:757
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:773
 msgctxt "compass direction"
 msgid "E"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:926
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:942
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:422
 msgid "Edit"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:880
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:896
 msgid "Edit %s"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:929
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:700
+msgid "External"
+msgstr ""
+
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:698
+msgid "External directional"
+msgstr ""
+
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:699
+msgid "External omnidirectional"
+msgstr ""
+
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:945
 msgid "Find on CellMapper"
 msgstr ""
 
@@ -340,7 +357,7 @@ msgstr ""
 msgid "For the distance to named towers."
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:898
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:914
 msgid "Forget"
 msgstr ""
 
@@ -351,6 +368,10 @@ msgstr ""
 
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/settings.js:35
 msgid "Gateway address"
+msgstr ""
+
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:473
+msgid "Gateway antenna"
 msgstr ""
 
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:462
@@ -369,7 +390,7 @@ msgstr ""
 msgid "Gateway uptime"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:856
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:872
 msgid "Give the tower a name."
 msgstr ""
 
@@ -380,7 +401,7 @@ msgstr ""
 msgid "Good"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:538
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:543
 msgid "Good samples by hour"
 msgstr ""
 
@@ -394,7 +415,7 @@ msgid "Health"
 msgstr ""
 
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/settings.js:22
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:598
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:603
 msgid "History"
 msgstr ""
 
@@ -429,6 +450,18 @@ msgstr ""
 msgid "IPv6"
 msgstr ""
 
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:701
+msgid "Internal"
+msgstr ""
+
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:696
+msgid "Internal directional"
+msgstr ""
+
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:697
+msgid "Internal omnidirectional"
+msgstr ""
+
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/dashboard/include/25_tmhi.js:47
 msgid "Is the tmhi service running?"
 msgstr ""
@@ -455,11 +488,11 @@ msgid "Latitude"
 msgstr ""
 
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:281
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:508
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:513
 msgid "Loading history…"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:890
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:906
 msgid "Location"
 msgstr ""
 
@@ -485,7 +518,7 @@ msgid ""
 "with the admin password)."
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:925
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:941
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:430
 msgid "Map"
 msgstr ""
@@ -520,31 +553,31 @@ msgstr ""
 msgid "Mostly on"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:757
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:773
 msgctxt "compass direction"
 msgid "N"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:757
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:773
 msgctxt "compass direction"
 msgid "NE"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:758
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:774
 msgctxt "compass direction"
 msgid "NW"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:886
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:902
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/settings.js:152
 msgid "Name"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:880
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:896
 msgid "Name %s"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:929
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:945
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:422
 msgid "Name it…"
 msgstr ""
@@ -565,7 +598,7 @@ msgstr ""
 msgid "Network"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:488
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:493
 msgid "No band or tower changes or reboots in this period."
 msgstr ""
 
@@ -581,7 +614,7 @@ msgstr ""
 msgid "No history in the last 6 hours"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:513
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:518
 msgid "No history in this period yet. The tmhi service logs a sample a minute."
 msgstr ""
 
@@ -641,7 +674,7 @@ msgstr ""
 msgid "On %s."
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:882
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:898
 msgid ""
 "On CellMapper, click the tower labelled %s and copy the page's link (the map "
 "centres on the tower). Or long-press the spot in Apple Maps and copy its "
@@ -656,7 +689,7 @@ msgstr ""
 msgid "One file per day. Only the default is kept across sysupgrade."
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:883
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:899
 msgid "Open CellMapper"
 msgstr ""
 
@@ -668,7 +701,7 @@ msgstr ""
 msgid "PCI"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:860
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:876
 msgid ""
 "Paste a CellMapper or map link, or latitude, longitude (e.g. 47.6101, "
 "-122.2015)."
@@ -693,7 +726,7 @@ msgstr ""
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:396
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:412
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:439
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:535
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:540
 msgid "RSRP"
 msgstr ""
 
@@ -777,12 +810,12 @@ msgstr ""
 msgid "Router local time."
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:758
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:774
 msgctxt "compass direction"
 msgid "S"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:757
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:773
 msgctxt "compass direction"
 msgid "SE"
 msgstr ""
@@ -793,7 +826,7 @@ msgstr ""
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:342
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:413
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:440
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:534
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:539
 msgid "SINR"
 msgstr ""
 
@@ -810,12 +843,12 @@ msgstr ""
 msgid "SINR, dB · 5 minute average"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:758
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:774
 msgctxt "compass direction"
 msgid "SW"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:901
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:917
 msgid "Save"
 msgstr ""
 
@@ -841,12 +874,12 @@ msgstr ""
 msgid "Share"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:494
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:499
 msgid "Show all %d"
 msgstr ""
 
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/status/include/35_tmhi.js:34
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:530
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:535
 msgid "Signal"
 msgstr ""
 
@@ -862,13 +895,13 @@ msgid ""
 "zero is stronger; -90 or higher is good, below -105 is poor."
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:893
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:909
 msgid ""
 "The CellMapper link, an Apple or Google Maps link, or latitude, longitude. "
 "Optional; with it you get the distance, direction and a map link."
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:594
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:599
 msgid ""
 "The T-Mobile gateway's band, channel width and signal, as sampled once a "
 "minute by tmhi. A sample is good when the gateway is on a preferred band and "
@@ -952,16 +985,16 @@ msgstr ""
 
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:334
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:340
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:480
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:485
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:490
 msgid "Time"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:547
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:552
 msgid "Time on each band"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:550
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:555
 msgid "Time on each tower"
 msgstr ""
 
@@ -1000,7 +1033,7 @@ msgstr ""
 msgid "Updated %s"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:758
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:774
 msgctxt "compass direction"
 msgid "W"
 msgstr ""
@@ -1042,39 +1075,39 @@ msgstr ""
 
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:193
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:194
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:534
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:539
 msgid "dB"
 msgstr ""
 
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:184
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:192
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:535
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:540
 msgid "dBm"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:846
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:862
 msgid "e.g. Water tower"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:735
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:849
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:751
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:865
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:179
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:416
 msgid "eNB"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:708
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:724
 msgid "fair"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:735
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:849
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:751
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:865
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:179
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:416
 msgid "gNB"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:708
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:724
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:315
 msgid "good"
 msgstr ""
@@ -1089,11 +1122,11 @@ msgid ""
 "s."
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:763
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:779
 msgid "km"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:531
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:536
 msgid "line: average per %s; shaded: min to max; dashed: good and fair levels"
 msgstr ""
 
@@ -1101,11 +1134,11 @@ msgstr ""
 msgid "longest bad stretch %s"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:763
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:779
 msgid "mi"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:701
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:717
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:51
 #: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:173
 msgid "n/a"
@@ -1123,15 +1156,15 @@ msgstr ""
 msgid "no"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:708
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/tmhi/common.js:724
 msgid "poor"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:526
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:531
 msgid "tap or click a stretch for its times"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:538
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:543
 msgid "tap or click an hour for details"
 msgstr ""
 
@@ -1143,7 +1176,7 @@ msgstr ""
 msgid "tower %s → %s"
 msgstr ""
 
-#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:544
+#: openwrt/luci-app-tmhi/htdocs/luci-static/resources/view/tmhi/status.js:549
 msgid "under 50%"
 msgstr ""
 

@@ -321,3 +321,40 @@ test_width_missing_at_start_of_window_is_no_change() {
 	eq "$(changes 1h)" "" changes
 	eq "$(json '[.bands[].key] | join(",")')" "n41 100 MHz" bands
 }
+
+# The gateway switches between its antennas (seen after a reboot: from
+# Internal_directional to Internal_omni). A sample without one (the gateway
+# not answering) or a file from before the antenna columns is no change.
+test_antenna_change() {
+	history <<-E
+		0 $N41 Internal_directional x5
+		5 unreachable x2
+		7 $N41 Internal_directional x3
+		10 $N41 Internal_omni x5
+	E
+	clock 20
+	eq "$(changes 1h)" "5 band n41 100 MHz -> (unreachable)
+7 band (unreachable) -> n41 100 MHz
+10 antenna Internal_directional -> Internal_omni" changes
+	tmhi history -s 1h
+	has "gateway antenna  (internal directional → internal omni)"
+}
+
+test_antenna_change_before_window_is_not_shown() {
+	history <<-E
+		0 $N41 Internal_directional x5
+		5 $N41 Internal_omni x60
+	E
+	clock 65
+	eq "$(changes 30m)" "" changes
+}
+
+test_antenna_missing_in_old_columns_is_no_change() {
+	printf 'ts\treg\tnr_bands\tnr_bw\n%s\tregistered\tn41\t100\n%s\tregistered\tn41\t100\n' \
+		"$BASE" $((BASE + 60)) >"$T/hist/history-2026-11-03.tsv"
+	history <<-E
+		2 $N41 Internal_omni x3
+	E
+	clock 10
+	eq "$(changes 1h)" "" changes
+}

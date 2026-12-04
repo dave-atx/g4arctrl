@@ -53,7 +53,7 @@ The CLI has to run on OpenWrt's busybox and jq builds, which are smaller than wh
 
 ## History format
 
-- History is TSV with a header line; the columns are `COLS` in `tmhi`. Changing `COLS` makes the next flush rename that day's file to `.old`, so don't add columns casually.
+- History is TSV with a header line; the columns are `COLS` in `tmhi`. Changing `COLS` makes the next flush append a new header line to that day's file (older versions renamed it to `.old`). Every column costs flash on every sample, so don't add them casually. `nr_antenna` / `lte_antenna` are there so the readers can show antenna changes like band and tower changes (`antchange()` in the awk library).
 - New fields the UI needs but history doesn't (GPS, TAC, MCC / MNC) go in the JSON sample only, not `COLS`. The gateway reports its position as 0, 0 until it has a fix (right after a restart); the sample makes that `null`.
 - Readers re-map columns at every header line, so old files with fewer columns still read.
 

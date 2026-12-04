@@ -81,7 +81,7 @@ EVENTS="$HISTORY_DIR/events.tsv"
 # only when it changes.
 FIRMWARE="$HISTORY_DIR/firmware"
 
-COLS='ts reg nr_bands nr_bw nr_rsrp nr_rsrq nr_sinr nr_rssi nr_bars nr_cqi nr_pci nr_arfcn nr_nb nr_cid lte_bands lte_bw lte_rsrp lte_rsrq lte_sinr lte_rssi lte_bars lte_cqi lte_pci lte_arfcn lte_nb lte_cid uptime'
+COLS='ts reg nr_bands nr_bw nr_rsrp nr_rsrq nr_sinr nr_rssi nr_bars nr_cqi nr_pci nr_arfcn nr_nb nr_cid lte_bands lte_bw lte_rsrp lte_rsrq lte_sinr lte_rssi lte_bars lte_cqi lte_pci lte_arfcn lte_nb lte_cid uptime nr_antenna lte_antenna'
 HEADER=$(printf '%s' "$COLS" | tr ' ' '\t')
 
 ESC=$(printf '\033')
@@ -517,6 +517,18 @@ function dur(s) {
 	return sprintf("%dm", s / 60)
 }
 function clean(s) { gsub(/\047/, "", s); return s }
+# Is this sample on another gateway antenna (5G, else LTE) than the last
+# sample that reported one? The previous one is then in ANT_FROM, the new one
+# in ANT_CUR. Samples without one (gateway not answering, files from before
+# the antenna columns) keep the last one. Call once per sample.
+function antchange(   a) {
+	a = f("nr_antenna"); if (a == "-") a = f("lte_antenna")
+	if (a == "-") return 0
+	ANT_FROM = ANT_CUR; ANT_CUR = a
+	return ANT_FROM != "" && ANT_FROM != a
+}
+# The antenna name in words, as ant_label does: Internal_omni -> "internal omni".
+function alabel(a) { gsub(/_/, " ", a); return tolower(a) }
 '
 
 AWK_SF=0
@@ -728,6 +740,13 @@ metric() {
 	printf '  %-6s %s%5s %-3s%s %s  %s%s%s\n' "$1" "$col" "$v" "$3" "$RESET" "$BAR" "$col" "$cls" "$RESET"
 }
 
+# ant_label NAME: the gateway's antenna name in words, e.g. Internal_omni ->
+# "internal omni".
+ant_label() {
+	# shellcheck disable=SC2016 # awk program, not shell
+	printf '%s\n' "$1" | awk '{ gsub(/_/, " "); print tolower($0) }'
+}
+
 render_rat() { # PREFIX TITLE -> 1 if this RAT isn't connected
 	local p="$1" k details why nbl named
 	local bands bw rsrp rsrq sinr rssi bars cqi pci arfcn nb cid antenna
@@ -761,7 +780,7 @@ render_rat() { # PREFIX TITLE -> 1 if this RAT isn't connected
 	for k in "$nbl:$nb" "CID:$cid" "PCI:$pci" "ARFCN:$arfcn" "CQI:$cqi" "RSSI:$rssi"; do
 		if [ -n "${k#*:}" ]; then details="${details:+$details · }${k%%:*} ${k#*:}"; fi
 	done
-	if [ -n "$antenna" ]; then details="${details:+$details · }$antenna"; fi
+	if [ -n "$antenna" ]; then details="${details:+$details · }$(ant_label "$antenna") antenna"; fi
 	if [ -n "$details" ]; then printf '  %s%s%s\n' "$DIM" "$details" "$RESET"; fi
 }
 
@@ -975,12 +994,17 @@ flush_history() {
 	if [ ! -s "$BUFFER.flushing" ]; then return 0; fi
 	mkdir -p "$HISTORY_DIR"
 	f="$HISTORY_DIR/history-$(date +%Y-%m-%d).tsv"
-	if [ -s "$f" ] && [ "$(head -n 1 "$f")" != "$HEADER" ]; then
-		mv "$f" "$f.old"
-		err "history columns changed; moved $f to $f.old"
-	fi
 	if [ -s "$f" ]; then
-		cat "$BUFFER.flushing" >>"$f"
+		# Columns changed since the last header (an upgrade): start a new
+		# header. The readers re-map columns at every header line.
+		if [ "$(awk -F '\t' '$1 == "ts" { h = $0 } END { print h }' "$f")" != "$HEADER" ]; then
+			{
+				printf '%s\n' "$HEADER"
+				cat "$BUFFER.flushing"
+			} >>"$f"
+		else
+			cat "$BUFFER.flushing" >>"$f"
+		fi
 	else
 		{
 			printf '%s\n' "$HEADER"
@@ -1389,7 +1413,7 @@ dur_secs() { # 90m | 24h | 7d | 3600 -> seconds
 AWK_HISTORY='
 # Samples before the window still set the tower and width it starts from, so
 # a glitch on its first sample is held like any other.
-$1 + 0 < since { servtower(); width(); next }
+$1 + 0 < since { servtower(); width(); antchange(); next }
 {
 	t = $1 + 0; n++
 	if (!t0) t0 = t
@@ -1425,6 +1449,7 @@ $1 + 0 < since { servtower(); width(); next }
 		if (k != pk) ev(t, paint(pk, pg) " → " paint(k, g) (moved ? DIM "  (" mv ")" RST : ""))
 		else if (moved) ev(t, k DIM "  " mv RST)
 	}
+	if (antchange()) ev(t, YEL "gateway antenna" RST DIM "  (" alabel(ANT_FROM) " → " alabel(ANT_CUR) ")" RST)
 	pt = t; pk = k; pg = g; ptower = tower; prad = rad
 }
 function ev(t, s) { E[++ne] = DIM fmt(t) RST "  " s }
@@ -1480,17 +1505,19 @@ END {
 #   hours     per hour: t, n, good, rsrp/sinr [avg, min, max], keys {key: samples}
 #   series    per bucket: [t, n, good, rsrp [avg, min, max], sinr [avg, min, max]]
 #   segments  runs on one band: [start, end, key, good]; a gap ends a run
-#   events    band and tower changes, gaps, gateway reboots and software
-#             updates, oldest first (the last maxev); a change of tower has
+#   events    band, tower and antenna changes, gaps, gateway reboots and
+#             software updates, oldest first (the last maxev); a change of tower has
 #             nb_from / nb_to and radio_from / radio_to; a reboot (type
 #             "reboot") has source (auto|manual), result (ok|noanswer|failed)
 #             and from (the band); an update (type "update") has from and to
-#             (the old and new software versions)
+#             (the old and new software versions); a change of the
+#             gateway antenna (type "antenna") has from and to (as the
+#             gateway names them, e.g. Internal_omni)
 # shellcheck disable=SC2016 # awk program, not shell
 AWK_HISTORY_JSON='
 # Samples before the window still set the tower and width it starts from, so
 # a glitch on its first sample is held like any other.
-$1 + 0 < since { servtower(); width(); next }
+$1 + 0 < since { servtower(); width(); antchange(); next }
 {
 	t = $1 + 0; n++
 	if (!t0) t0 = t
@@ -1526,6 +1553,7 @@ $1 + 0 < since { servtower(); width(); next }
 		if (k != pk) ev(t, "band", pk, k, pg, g, moved ? ptower : "", moved ? tower : "", 0)
 		else if (moved) ev(t, "tower", k, k, g, g, ptower, tower, 0)
 	}
+	if (antchange()) E[++ne] = "{\"t\":" t ",\"type\":\"antenna\",\"from\":" js(ANT_FROM) ",\"to\":" js(ANT_CUR) "}"
 	pt = t; pk = k; pg = g; ptower = tower; prad = rad; t1 = t
 }
 function acc(id) {

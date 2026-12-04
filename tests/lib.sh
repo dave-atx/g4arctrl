@@ -99,7 +99,7 @@ wan_counters() {
 # history [FILE]: write samples in the compact form below (from FILE or
 # stdin) as today's history file, history-<date of the first sample>.tsv.
 #
-#   MIN  reg  band  bw  rsrp  sinr  id  cid  pci  arfcn  [xN]
+#   MIN  reg  band  bw  rsrp  sinr  id  cid  pci  arfcn  antenna  [xN]
 #
 # MIN is minutes after BASE. band nNN is 5G, bNN LTE (as the gateway names them); "-" is a missing
 # value; xN repeats the line N times a minute apart. Missing trailing fields
@@ -128,6 +128,7 @@ history() {
 			if (nf >= 8) V[p "cid"] = $8
 			if (nf >= 9) V[p "pci"] = $9
 			if (nf >= 10) V[p "arfcn"] = $10
+			if (nf >= 11) V[p "antenna"] = $11
 			line = ""
 			for (i = 1; i <= nc; i++) line = line (i > 1 ? "\t" : "") V[C[i]]
 			print line
@@ -167,6 +168,7 @@ daemon() {
 #   12 gap 30m
 #   12 reboot auto ok (n25 20 MHz)
 #   12 update 1.00.18 -> 1.00.20
+#   12 antenna Internal_omni -> Internal_directional
 changes() {
 	tmhi history --json -s "${1:-1d}"
 	[ "$RC" = 0 ] || fail "history --json failed ($RC)"
@@ -174,7 +176,7 @@ changes() {
 		if .type == "band" then " \(.from) -> \(.to)" + (if .nb_from then " tower \(.nb_from) -> \(.nb_to)" else "" end)
 		elif .type == "tower" then " \(.nb_from) -> \(.nb_to)"
 		elif .type == "gap" then " \(.dur / 60 | floor)m"
-		elif .type == "update" then " \(.from) -> \(.to)"
+		elif .type == "update" or .type == "antenna" then " \(.from) -> \(.to)"
 		else " \(.source) \(.result) (\(.from))" end)' "$T/out"
 }
 

@@ -689,6 +689,22 @@ return baseclass.extend({
 		return reg;
 	},
 
+	// The gateway antenna in words. Seen: Internal_directional and
+	// Internal_omni; any other name is shown with its underscores as spaces.
+	antennaWords(name) {
+		switch (name) {
+		case 'Internal_directional': return _('Internal directional');
+		case 'Internal_omni': return _('Internal omnidirectional');
+		case 'External_directional': return _('External directional');
+		case 'External_omni': return _('External omnidirectional');
+		case 'External': return _('External');
+		case 'Internal': return _('Internal');
+		case null: case undefined: return null;
+		}
+
+		return String(name).replace(/_/g, ' ');
+	},
+
 	badge(health) {
 		return E('span', { 'class': 'tmhi-badge tmhi-' + health.level }, [ health.title ]);
 	},

@@ -25,14 +25,18 @@ test_flush_every_flush_minutes() {
 	eq "$(grep -c '^[0-9]' "$T/mid")" 6 "samples on flash after 6 minutes"
 }
 
-# History columns changed (an upgrade): today's file is set aside, not mixed.
-test_flush_with_other_columns_renames_file() {
-	printf 'ts\treg\tnr_bands\n%s\tregistered\tn41\n' $((BASE + 60)) >"$T/hist/history-2026-11-04.tsv"
+# History columns changed (an upgrade): the new samples go under a new
+# header in the same file, and the earlier ones still read.
+test_flush_with_other_columns_adds_header() {
+	printf 'ts\treg\tnr_bands\n%s\tregistered\tn25\n' $((BASE + 60)) >"$T/hist/history-2026-11-04.tsv"
 	clock 10
 	daemon 1
-	eq "$(head -n 1 "$T/hist/history-2026-11-04.tsv.old" | cut -f1-3)" "ts	reg	nr_bands" "old file"
-	eq "$(grep -c '^[0-9]' "$T/hist/history-2026-11-04.tsv")" 1 "new file"
-	has "history columns changed" "$T/err"
+	f="$T/hist/history-2026-11-04.tsv"
+	eq "$(grep -c '^ts' "$f")" 2 "header lines"
+	eq "$(grep -c '^[0-9]' "$f")" 2 samples
+	[ ! -f "$f.old" ] || fail "file set aside"
+	tmhi history --json -s 1d
+	eq "$(json '[.bands[].key] | sort | join(",")')" "n25,n41 100 MHz" bands
 }
 
 # A sample takes time (a second or two on a router, more when the gateway
@@ -44,6 +48,13 @@ test_samples_stay_on_the_minute() {
 	daemon 5
 	eq "$(cut -f1 "$T/hist/history-2026-11-04.tsv" | grep '^[0-9]' | while read -r t; do echo $(((t - BASE) % 60)); done | tr '\n' ' ')" \
 		"0 2 2 2 2 " "seconds past the minute"
+}
+
+test_antenna_in_history() {
+	clock 10
+	daemon 1
+	tmhi history --raw -s 1h
+	has "Internal_omni"
 }
 
 test_old_history_pruned() {

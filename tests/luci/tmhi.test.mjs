@@ -191,6 +191,13 @@ test('regWords', () => {
 	assert.equal(tmhi.regWords('searching'), 'searching');
 });
 
+test('antennaWords', () => {
+	assert.equal(tmhi.antennaWords('Internal_directional'), 'Internal directional');
+	assert.equal(tmhi.antennaWords('Internal_omni'), 'Internal omnidirectional');
+	assert.equal(tmhi.antennaWords('External_left_port'), 'External left port');
+	assert.equal(tmhi.antennaWords(undefined), null);
+});
+
 // The module again, with a _() that brackets what it translates and keeps
 // the contexts it was given: anything outside the brackets is text a
 // translator can't reach.
