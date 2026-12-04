@@ -252,3 +252,15 @@ test_named_tower_distance() {
 	tmhi status
 	has "1.6 km ↗ NE (45°)"
 }
+# Right after a restart, before it has a fix, the gateway reports its
+# position as 0, 0, and the tower showed as 7951 mi away.
+test_gps_zero_is_no_position() {
+	tower nr 1234567 "Water tower" 47.62 -122.19
+	jq '.cell.gps = {"latitude": 0, "longitude": 0}' "$T/gw/cell.json" >"$T/gw/cell.new" && mv "$T/gw/cell.new" "$T/gw/cell.json"
+	clock 10
+	tmhi status --json
+	eq "$(json '[.gps_lat, .gps_lon] | map(tostring) | join(" ")')" "null null" position
+	tmhi status
+	has "Water tower"
+	hasnt " mi "
+}

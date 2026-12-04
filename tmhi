@@ -263,6 +263,8 @@ def rat($s; $c; $p):
 | ($c[0].cell // {}) as $c
 | ($g.signal // {}) as $s
 | ($s.generic // $c.generic // {}) as $gen
+| ($c.gps // {}) as $gps
+| ((($gps.latitude // 0 | tonumber? // 1) == 0) and (($gps.longitude // 0 | tonumber? // 1) == 0)) as $nofix
 | {
     ts: ($ts | tonumber),
     reg: (if $reg != "" then $reg else ($gen.registration // "unknown") end),
@@ -274,8 +276,9 @@ def rat($s; $c; $p):
     firmware: $g.device.softwareVersion,
     # The position the gateway reports for itself (admin only); used for the
     # distance and direction to named towers.
-    gps_lat: ($c.gps // {}).latitude,
-    gps_lon: ($c.gps // {}).longitude,
+    # Right after a restart, before it has a fix, it reports 0, 0: no position.
+    gps_lat: (if $nofix then null else $gps.latitude end),
+    gps_lon: (if $nofix then null else $gps.longitude end),
     auth: $auth
   }
   + rat($s."5g" // {}; $c."5g" // {}; "nr_")

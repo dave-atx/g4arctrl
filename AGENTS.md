@@ -54,7 +54,7 @@ The CLI has to run on OpenWrt's busybox and jq builds, which are smaller than wh
 ## History format
 
 - History is TSV with a header line; the columns are `COLS` in `tmhi`. Changing `COLS` makes the next flush rename that day's file to `.old`, so don't add columns casually.
-- New fields the UI needs but history doesn't (GPS, TAC, MCC / MNC) go in the JSON sample only, not `COLS`.
+- New fields the UI needs but history doesn't (GPS, TAC, MCC / MNC) go in the JSON sample only, not `COLS`. The gateway reports its position as 0, 0 until it has a fix (right after a restart); the sample makes that `null`.
 - Readers re-map columns at every header line, so old files with fewer columns still read.
 
 ## Gateway quirks
