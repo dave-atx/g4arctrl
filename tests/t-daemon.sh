@@ -35,6 +35,17 @@ test_flush_with_other_columns_renames_file() {
 	has "history columns changed" "$T/err"
 }
 
+# A sample takes time (a second or two on a router, more when the gateway
+# is slow). Sleeping a whole interval after it made samples drift and skip
+# a minute about once an hour; they stay on the clock instead.
+test_samples_stay_on_the_minute() {
+	clock 10
+	echo 'echo $(($(cat "$T/now") + 2)) >"$T/now"' >"$T/on-sleep"
+	daemon 5
+	eq "$(cut -f1 "$T/hist/history-2026-11-04.tsv" | grep '^[0-9]' | while read -r t; do echo $(((t - BASE) % 60)); done | tr '\n' ' ')" \
+		"0 2 2 2 2 " "seconds past the minute"
+}
+
 test_old_history_pruned() {
 	cfg retention_days 2
 	printf 'ts\treg\n%s\tregistered\n' $((BASE - 5 * 86400)) >"$T/hist/history-2026-10-30.tsv"

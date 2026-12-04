@@ -1320,7 +1320,8 @@ daemon_stop() {
 	exit 0
 }
 
-# daemon: what the procd service runs. Samples every SECS seconds, keeps the
+# daemon: what the procd service runs. Samples every SECS seconds (on the
+# clock: at the start of each minute by default), keeps the
 # newest sample and its health in $LATEST, and writes the RAM buffer to flash
 # when stopped (including at shutdown).
 cmd_daemon() {
@@ -1353,8 +1354,11 @@ cmd_daemon() {
 		fi
 		wan_sample
 		auto_reboot_check
-		# Sleep in the background so a TERM is handled right away.
-		sleep "$interval" &
+		# Sleep to the next multiple of the interval on the clock, not for
+		# the interval: the sample itself takes a second or two, and the
+		# samples would drift and skip a minute about once an hour.
+		# In the background so a TERM is handled right away.
+		sleep $((interval - $(date +%s) % interval)) &
 		SLEEP_PID=$!
 		wait "$SLEEP_PID" || true
 		SLEEP_PID=''
