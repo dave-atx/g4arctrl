@@ -1,12 +1,12 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tmhi
-PKG_VERSION:=0.6.0
+PKG_VERSION:=0.7.0
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.xz
 PKG_SOURCE_URL:=https://github.com/dave-atx/g4arctrl/releases/download/v$(PKG_VERSION)
-PKG_HASH:=ccd8112235cf07a9fe08edfd43b7d28599e8c89fe135792cae6e4a1a39d0447b
+PKG_HASH:=c9fea869ab85e31b75aa093d53e75725596c59d151c069317aec9fc9df09db15
 
 PKG_LICENSE:=Apache-2.0
 PKG_LICENSE_FILES:=LICENSE
