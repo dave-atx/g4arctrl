@@ -44,7 +44,7 @@ body:
     attributes:
       label: OpenWrt version and router
       description: "`grep DISTRIB_RELEASE /etc/openwrt_release` and your router model"
-      placeholder: 25.12.6, Raspberry Pi 5
+      placeholder: 25.12.7, Raspberry Pi 5
     validations:
       required: true
 

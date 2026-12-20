@@ -5,7 +5,7 @@
 #
 # Runs inside the OpenWrt Image Builder container for bcm27xx/bcm2712:
 #   docker run --rm -v "$PWD:/src:ro" -v "$PWD/image:/out" \
-#     ghcr.io/openwrt/imagebuilder:bcm27xx-bcm2712-25.12.6 \
+#     ghcr.io/openwrt/imagebuilder:bcm27xx-bcm2712-25.12.7 \
 #     sh /src/openwrt/image/build.sh /path/to/dir/with/apk /out [VARIANT...]
 #
 # Mount a directory on /builder/dl to keep downloaded packages between runs.

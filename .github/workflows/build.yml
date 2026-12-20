@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 env:
-  OPENWRT_VERSION: 25.12.6
+  OPENWRT_VERSION: 25.12.7
 
 jobs:
   lint:

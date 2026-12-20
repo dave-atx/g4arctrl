@@ -5,7 +5,7 @@
 # from GitHub. Snapshot containers (sdk:<arch>-main) download the SDK first.
 #
 #   docker run --rm -e PRIVATE_KEY -v "$PWD:/src:ro" -v "$PWD/bin:/builder/bin" \
-#     ghcr.io/openwrt/sdk:aarch64_generic-25.12.6 sh /src/openwrt/sdk-build.sh
+#     ghcr.io/openwrt/sdk:aarch64_generic-25.12.7 sh /src/openwrt/sdk-build.sh
 #
 # PRIVATE_KEY (optional) is the apk signing key. Without it, the index is
 # signed with the SDK's own throwaway key. Packages end up in
