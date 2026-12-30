@@ -4,8 +4,14 @@
 tmhi luci-app-tmhi
 tmog4ar luci-app-tmog4ar
 cake-adapt luci-app-cake-adapt
+cloudflare-speed-cli
 
 # cake-adapt isn't in the OpenWrt feeds. To update it, change the URLs and take
 # the sha256 from the release page (each asset shows its digest).
 apk https://github.com/huydoan94/cake-adapt/releases/download/v1.0.9/aarch64_cortex-a76_cake-adapt-1.0.9-r1.apk f9791a1d0010a1fe2226fcb2333762eda8d30be0ef2ebf23cdb497a9ca49d9e2
 apk https://github.com/huydoan94/cake-adapt/releases/download/v1.0.9/luci-app-cake-adapt-1.0.9-r1.apk bc37b234b18679b6674b5bbc8c826a765ce4aa5257e4274d53a1f43592a59790
+
+# cloudflare-speed-cli, for speed tests with latency under load, until it's in
+# the 25.12 feed (openwrt/packages#31132). Built from the
+# cloudflare-speed-cli-25.12 branch of dave-atx/packages.
+apk https://github.com/dave-atx/packages/releases/download/cloudflare-speed-cli-1.1.1-r1/cloudflare-speed-cli-1.1.1-r1.apk d76e5559cb0761312f9d7ccd5ef704cf5e6456bf5fb3aef37d1d994d4cc9bb97

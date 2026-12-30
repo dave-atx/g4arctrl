@@ -184,7 +184,7 @@ Health  OK  on n41 100 MHz
 Each release also has OpenWrt 25.12 images for the Pi 5 (ext4 or squashfs, factory or sysupgrade) built with the [Image Builder](https://openwrt.org/docs/guide-user/additional-software/imagebuilder), in two flavours:
 
 - `tmhi`: tmhi, the LuCI app, the packages in [openwrt/image/packages.txt](openwrt/image/packages.txt) and the repository above.
-- `tmhi-cake-adapt`: the same plus [cake-adapt](https://github.com/huydoan94/cake-adapt) and its LuCI app, an adaptive SQM shaper for connections whose speed changes, like 5G home internet. cake-adapt isn't in the OpenWrt feeds, so `apk upgrade` won't update it; the next image will.
+- `tmhi-cake-adapt`: the same plus [cake-adapt](https://github.com/huydoan94/cake-adapt) and its LuCI app, an adaptive SQM shaper for connections whose speed changes, like 5G home internet. It also has [cloudflare-speed-cli](https://github.com/kavehtehrani/cloudflare-speed-cli) for speed tests. Neither is in the OpenWrt feeds, so `apk upgrade` won't update them; the next image will.
 
 They carry no configuration, so after flashing set the gateway password as in step 3. A sysupgrade keeps `/etc/config/tmhi` and the history. The release notes list the packages that changed since the previous release, and each image's `.manifest` lists all of them.
 
